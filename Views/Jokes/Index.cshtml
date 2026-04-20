@@ -1,0 +1,50 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@model IEnumerable<ASP.NET_MVC.Models.Joke>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Jokes</h1>
+
+<p>
+    @* Only show Create button if user is logged in *@
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a asp-action="Create" class="btn btn-success">Create New</a>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Question)</th>
+            <th>@Html.DisplayNameFor(model => model.Answer)</th>
+            <th>Likes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Question)</td>
+                <td>@Html.DisplayFor(modelItem => item.Answer)</td>
+                <td>@item.Likes</td>
+                <td>
+                    @* Only allow liking if logged in *@
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <form asp-action="Like" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-primary">Like</button>
+                        </form>
+                    }
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

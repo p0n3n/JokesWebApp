@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Search Jokes";
+}
+
+<h2>Search Jokes</h2>
+
+<form asp-action="ShowSearchResults" method="get">
+    <input type="text" name="searchQuery" placeholder="Enter keyword..." class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
